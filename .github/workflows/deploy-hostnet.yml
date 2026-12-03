@@ -11,6 +11,7 @@ on:
           - pallet-optimizer
           - rebirth
           - website
+          - money
   push:
     branches:
       - main
@@ -77,6 +78,8 @@ jobs:
       - name: Checkout selected project
         uses: actions/checkout@v4
         with:
+          token: ${{ secrets.PROJECT_READ_TOKEN || github.token }}
+          persist-credentials: false
           repository: ${{ steps.project.outputs.repository }}
           ref: ${{ steps.project.outputs.ref }}
           path: project
@@ -141,3 +144,4 @@ jobs:
           echo "### Hostnet deploy" >> "$GITHUB_STEP_SUMMARY"
           echo "- Project: ${{ steps.project.outputs.name }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- URL: ${{ steps.project.outputs.public_url }}" >> "$GITHUB_STEP_SUMMARY"
+
